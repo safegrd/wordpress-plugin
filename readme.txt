@@ -2,9 +2,9 @@
 Contributors: safegrd
 Tags: backup, database backup, restore, migration, cloud backup
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.13
+Stable tag: 0.1.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -120,6 +120,15 @@ On Tools > SafeGrd, Restore & download, open a backup from before the update, ch
 
 == Changelog ==
 
+= 0.1.14 =
+* Large files back up and restore on hosts that stop requests after 30 seconds. A file of 16 MiB or more is stored and restored a piece at a time across several requests, so a 2 GB file that failed after three stops now finishes.
+* A database too large to read in one request is read table by table. The run, Tools > SafeGrd and the snapshot's note say so, and give a cron line that reads it in one snapshot.
+* Restore a backup taken with a customer-managed key: paste the key under Restore & download, or pass --key to wp safegrd restore, download or contents. The site deletes the key once the restore is done.
+* Restores are faster: each pack is read about once, and download links are signed in batches. Restoring 120 files took 80 reads and 22 requests to SafeGrd; it now takes 25 and 3.
+* Back up to your own bucket without Object Lock. Those backups are shown as Not locked, and stay until you or the bucket's lifecycle rules delete them.
+* A backup SafeGrd refuses (an unverified address, a replaced token or a full quota) fails at once and says what to do, instead of retrying for minutes.
+* Back up now is no longer refused for a minute after a backup finishes.
+
 = 0.1.13 =
 * Backups and restores work on MariaDB 10.6 and newer. Before, the first backup failed with "The snapshot would name … blobs this site has no record of storing", because a table the plugin keeps used a column name MariaDB reserves. MySQL sites were not affected.
 * If the plugin cannot write to its own tables, the backup stops at once and names the database error.
@@ -214,7 +223,7 @@ On Tools > SafeGrd, Restore & download, open a backup from before the update, ch
 * A restore's progress shows at the top of Tools, SafeGrd, and survives a reload.
 * A file the restore cannot move into place stops the restore and says which.
 * Deleting the plugin removes the restore's settings and tables too.
-* Requires WordPress 6.2 or newer. Tested up to 7.1.
+* Requires WordPress 6.2 or newer. Tested up to 7.2.
 
 = 0.1.0 =
 * First release.
